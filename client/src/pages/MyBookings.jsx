@@ -36,53 +36,7 @@ const MyBookings = () => {
         }
     }
 
-    const handlePayNow = async (bookingId) => {
-        setPayingId(bookingId)
-        try {
-            const { data } = await axios.post('/api/payment/initiate', { bookingId })
-            if (!data.success) {
-                toast.error(data.message)
-                setPayingId(null)
-                return
-            }
-
-            if (!window.payhere) {
-                toast.error("PayHere gateway is loading. Please check your internet connection.")
-                setPayingId(null)
-                return
-            }
-
-            window.payhere.onCompleted = function onCompleted(orderId) {
-                toast.success("Payment completed successfully!")
-                // Verify with backend
-                axios.post('/api/payment/verify', { bookingId: orderId })
-                    .finally(() => {
-                        fetchMyBookings()
-                        setPayingId(null)
-                    })
-            }
-
-            window.payhere.onDismissed = function onDismissed() {
-                toast("Payment window closed.")
-                setPayingId(null)
-            }
-
-            window.payhere.onError = function onError(error) {
-                toast.error("Payment error: " + (error || "Transaction failed"))
-                setPayingId(null)
-            }
-
-            // Launch PayHere secure popup modal
-            window.payhere.startPayment(data.paymentData)
-
-        } catch (error) {
-            toast.error(error.response?.data?.message || error.message)
-            setPayingId(null)
-        }
-    }
-
     const [cancellingId, setCancellingId] = useState(null)
-    const [payingId, setPayingId] = useState(null)
 
     const handleCancelBooking = async (bookingId, customerEmail) => {
         const reason = window.prompt("Please enter the reason for your cancellation request (optional):")
@@ -203,7 +157,7 @@ const MyBookings = () => {
                 <div className='bg-slate-50 p-4 rounded-xl border border-borderColor my-6 flex flex-col md:flex-row items-center justify-between gap-4'>
                     <div>
                         <h3 className='font-semibold text-gray-800 text-sm'>Looking for a Guest Booking?</h3>
-                        <p className='text-xs text-gray-500'>Enter your unique Booking ID (e.g. CR-8F3A29B1) to view status, pay, or request cancellation.</p>
+                        <p className='text-xs text-gray-500'>Enter your unique Booking ID (e.g. CR-8F3A29B1) to view status or request cancellation.</p>
                     </div>
                     <form onSubmit={handleLookupBooking} className='flex items-center gap-2 w-full md:w-auto'>
                         <input
@@ -273,15 +227,6 @@ const MyBookings = () => {
                                     <h2 className='text-2xl font-bold text-primary'>{currency}{lookupBooking.price}</h2>
                                 </div>
                                 <div className='flex flex-wrap gap-2 justify-end'>
-                                    {lookupBooking.status !== 'cancelled' && lookupBooking.status !== 'cancellation_requested' && lookupBooking.paymentStatus !== 'paid' && (
-                                        <button
-                                            disabled={payingId === lookupBooking._id}
-                                            onClick={() => handlePayNow(lookupBooking._id)}
-                                            className='px-3 py-1.5 text-xs font-semibold bg-primary hover:bg-primary-dull text-white rounded-md transition-colors cursor-pointer'
-                                        >
-                                            {payingId === lookupBooking._id ? 'Processing...' : '💳 Pay Now'}
-                                        </button>
-                                    )}
                                     <button
                                         onClick={() => handleDownloadInvoice(lookupBooking)}
                                         className='px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition-colors cursor-pointer border border-slate-300'
@@ -396,17 +341,6 @@ const MyBookings = () => {
                                         </div>
 
                                         <div className='flex flex-wrap gap-2 justify-end w-full'>
-                                            {/* Pay Now Button (If Pending) */}
-                                            {booking.status !== 'cancelled' && booking.status !== 'cancellation_requested' && booking.paymentStatus !== 'paid' && (
-                                                <button
-                                                    disabled={payingId === booking._id}
-                                                    onClick={() => handlePayNow(booking._id)}
-                                                    className='px-3 py-1.5 text-xs font-semibold bg-primary hover:bg-primary-dull text-white rounded-md transition-colors cursor-pointer disabled:opacity-50 flex items-center gap-1 shadow-sm'
-                                                >
-                                                    {payingId === booking._id ? 'Processing...' : '💳 Pay Now'}
-                                                </button>
-                                            )}
-
                                             {/* Leave Review Button for Completed Booking */}
                                             {isCompletedRental && (
                                                 <button

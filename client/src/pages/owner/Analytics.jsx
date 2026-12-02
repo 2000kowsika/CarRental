@@ -233,9 +233,8 @@ const Analytics = () => {
                                     </div>
                                     <div
                                         style={{ height: `${barHeight}%` }}
-                                        className={`w-full max-w-[28px] rounded-t transition-all duration-500 ${
-                                            item.revenue > 0 ? 'bg-primary group-hover:bg-primary-dull' : 'bg-gray-100'
-                                        }`}
+                                        className={`w-full max-w-[28px] rounded-t transition-all duration-500 ${item.revenue > 0 ? 'bg-primary group-hover:bg-primary-dull' : 'bg-gray-100'
+                                            }`}
                                     />
                                     <span className='text-[10px] text-gray-400 mt-2 rotate-0 truncate'>
                                         {item.monthName}

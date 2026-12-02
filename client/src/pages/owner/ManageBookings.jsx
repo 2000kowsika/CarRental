@@ -166,8 +166,6 @@ const ManageBookings = () => {
                     <table className='w-full border-collapse text-left text-xs text-gray-600'>
                         <thead className='text-gray-500 bg-gray-50 font-semibold border-b border-borderColor'>
                             <tr>
-                                <th className='p-3.5'>Booking ID</th>
-                                <th className='p-3.5'>Customer Info</th>
                                 <th className='p-3.5'>Vehicle</th>
                                 <th className='p-3.5'>Rental Dates & Location</th>
                                 <th className='p-3.5'>Licence</th>
@@ -181,14 +179,6 @@ const ManageBookings = () => {
                             {filteredBookings.length > 0 ? (
                                 filteredBookings.map((booking) => (
                                     <tr key={booking._id} className='hover:bg-slate-50 transition-colors'>
-                                        <td className='p-3.5 font-mono font-bold text-primary'>
-                                            {booking.bookingId || `#${booking._id.slice(-6)}`}
-                                        </td>
-                                        <td className='p-3.5'>
-                                            <p className='font-semibold text-gray-900'>{booking.customerName || booking.user?.name || "Customer"}</p>
-                                            <p className='text-gray-500'>{booking.customerEmail || booking.user?.email}</p>
-                                            <p className='text-gray-400'>{booking.customerPhone || booking.user?.phone || "No phone"}</p>
-                                        </td>
                                         <td className='p-3.5'>
                                             <div className='flex items-center gap-3'>
                                                 <img
@@ -318,7 +308,7 @@ const ManageBookings = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan={8} className='p-8 text-center text-gray-400'>
+                                    <td colSpan={7} className='p-8 text-center text-gray-400'>
                                         No bookings found matching your search or filters.
                                     </td>
                                 </tr>
