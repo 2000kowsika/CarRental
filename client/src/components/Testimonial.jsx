@@ -7,29 +7,29 @@ const Testimonial = () => {
 
     const testimonials = [
         {
-            name: "Emma Rodriguez",
-            location: "Barcelona, Spain",
+            name: "Kasun Perera",
+            location: "Colombo, Sri Lanka",
             image: assets.testimonial_image_1,
-            testimonial: "I've rented cars from various companies. but the experience with CarRental was exceptional."
+            testimonial: "I've rented cars from various providers, and the experience with Car Rental Sri Lanka was exceptional."
         },
         {
-            name: "John Smith",
-            location: "New York, USA",
+            name: "Nimali Fernando",
+            location: "Kandy, Sri Lanka",
             image: assets.testimonial_image_2,
-            testimonial: "CarRental made my trip so much easier. The car was delivered right to my door, and the customer service was fantastic!"
+            testimonial: "Car Rental made our hill-country trip effortless. The car was clean, well-maintained, and pickup was smooth!"
         },
         {
-            name: "Ava Johnson",
-            location: "Sydney, Australia",
+            name: "Dinesh Jayawardena",
+            location: "Galle, Sri Lanka",
             image: assets.testimonial_image_1,
-            testimonial: "I highly recommend CarRental! Their fleet is amazing, and I always feel like I'm getting the best deal with excellent service"
+            testimonial: "Highly recommend Car Rental! Great vehicle selection across Sri Lanka with clear LKR pricing and friendly support."
         }
     ];
 
     return (
         <div className="py-28 px-6 md:px-16 lg:px-24 xl:px-44">
 
-            <Title title="What our customers say" subTitle="Discover why discerning travelers choose stayVenture for their luxury accommodations around the world." />
+            <Title title="What our customers say" subTitle="Discover why drivers across Sri Lanka choose Car Rental for reliable luxury and everyday vehicles." />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-18">
                 {testimonials.map((testimonial, index) => (

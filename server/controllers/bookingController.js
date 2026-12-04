@@ -51,7 +51,11 @@ export const checkAvailabilityOfCar = async (req, res) => {
         const { location, pickupDate, returnDate } = req.body
 
         // fetch all available cars for the given location
-        const cars = await Car.find({ location, isAvailable: true })
+        const query = { isAvailable: true };
+        if (location && location.trim()) {
+            query.location = location.trim();
+        }
+        const cars = await Car.find(query)
 
         // check car availability for the given date range using promise
         const availableCarsPromises = cars.map(async (car) => {
@@ -77,6 +81,7 @@ export const createBooking = async (req, res) => {
             car,
             pickupDate,
             returnDate,
+            pickupLocation,
             customerName,
             customerEmail,
             customerPhone,
@@ -99,6 +104,14 @@ export const createBooking = async (req, res) => {
         }
         if (!customerPhone || !customerPhone.trim()) {
             return res.json({ success: false, message: "Phone Number is required" });
+        }
+        const cleanedPhone = customerPhone.replace(/[\s-]/g, "");
+        const slPhoneRegex = /^(\+94|94|0)[1-9][0-9]{8}$/;
+        if (!slPhoneRegex.test(cleanedPhone)) {
+            return res.json({
+                success: false,
+                message: "Please provide a valid Sri Lankan phone number (e.g. +94 77 000 0000 or 077 000 0000)",
+            });
         }
         if (!files || !files.licenseFront || !files.licenseBack) {
             return res.json({
@@ -190,7 +203,7 @@ export const createBooking = async (req, res) => {
             licenseBack: backUpload.url,
             licenseStatus: "Pending",
             specialRequests: (specialRequests || "").trim(),
-            pickupLocation: carData.location || "Default Location",
+            pickupLocation: (pickupLocation && pickupLocation.trim()) || carData.location || "Colombo",
             pickupDate,
             returnDate,
             price,

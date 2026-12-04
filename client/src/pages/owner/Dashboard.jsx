@@ -78,7 +78,7 @@ const Dashboard = () => {
                             </div>
 
                             <div className='flex items-center gap-2 font-medium'>
-                                <p className='text-sm text-gray-500'>{currency}{booking.price}</p>
+                                <p className='text-sm text-gray-500'>{currency}{Number(booking.price || 0).toLocaleString()}</p>
                                 <p className='px-3 py-0.5 border border-borderColor rounded-full text-sm'>{booking.status}</p>
                             </div>
                         </div>
@@ -90,7 +90,7 @@ const Dashboard = () => {
                 <div className='p-4 md:p-6 mb-6 border border-borderColor rounded-md w-full md:max-w-xs'>
                     <h1 className='text-lg font-medium'>Monthly Revenue</h1>
                     <p className='text-gray-500'>Revenue for current month</p>
-                    <p className='text-3xl mt-6 font-semibold text-primary'>{currency}{data.monthlyRevenue}</p>
+                    <p className='text-3xl mt-6 font-semibold text-primary'>{currency}{Number(data.monthlyRevenue || 0).toLocaleString()}</p>
                 </div>
             </div>
         </div >

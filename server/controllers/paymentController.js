@@ -87,7 +87,7 @@ export const initiatePayment = async (req, res) => {
             first_name: firstName,
             last_name: lastName,
             email: emailToUse,
-            phone: booking.customerPhone || user?.phone || "0771234567",
+            phone: booking.customerPhone || user?.phone || "+94770000000",
             address: user?.address || "Sri Lanka",
             city: booking.pickupLocation || booking.car?.location || "Colombo",
             country: "Sri Lanka",

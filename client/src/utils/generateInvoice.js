@@ -1,6 +1,6 @@
 import jsPDF from "jspdf";
 
-export const generateBookingInvoice = (booking, user, currency = "$") => {
+export const generateBookingInvoice = (booking, user, currency = "LKR ") => {
     const doc = new jsPDF({
         orientation: "portrait",
         unit: "mm",
@@ -23,8 +23,8 @@ export const generateBookingInvoice = (booking, user, currency = "$") => {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(219, 234, 254);
-    doc.text("Premium Car Rental Service | Worldwide Fleet", margin, 26);
-    doc.text("Support: support@carrental.com | +94 11 234 5678", margin, 31);
+    doc.text("Premium Car Rental Service | Sri Lanka Fleet", margin, 26);
+    doc.text("Support: support@carrental.lk | +94 11 234 5678", margin, 31);
 
     // Invoice Label on Right
     doc.setFont("helvetica", "bold");
@@ -156,7 +156,7 @@ export const generateBookingInvoice = (booking, user, currency = "$") => {
         margin + 4,
         currentY + 13
     );
-    doc.text(`Pick-up: ${booking.car?.location || "Airport / Hub"}`, margin + 4, currentY + 18);
+    doc.text(`Pick-up: ${booking.car?.location || "Colombo Hub"}`, margin + 4, currentY + 18);
 
     doc.setFontSize(9);
     doc.setTextColor(15, 23, 42);
@@ -166,10 +166,10 @@ export const generateBookingInvoice = (booking, user, currency = "$") => {
     doc.text(`${days} day(s)`, margin + 120, currentY + 11);
 
     const pricePerDay = booking.car?.pricePerDay || Math.round(booking.price / days) || 0;
-    doc.text(`${currency}${pricePerDay}`, margin + 140, currentY + 11);
+    doc.text(`${currency}${Number(pricePerDay).toLocaleString()}`, margin + 140, currentY + 11);
 
     doc.setFont("helvetica", "bold");
-    doc.text(`${currency}${booking.price}`, pageWidth - margin - 4, currentY + 11, { align: "right" });
+    doc.text(`${currency}${Number(booking.price || 0).toLocaleString()}`, pageWidth - margin - 4, currentY + 11, { align: "right" });
 
     // 4. Financial Calculation Summary Table
     currentY += 30;
@@ -180,7 +180,7 @@ export const generateBookingInvoice = (booking, user, currency = "$") => {
     doc.setTextColor(71, 85, 105);
 
     doc.text("Rental Subtotal:", summaryBoxX, currentY);
-    doc.text(`${currency}${booking.price}`, pageWidth - margin - 4, currentY, { align: "right" });
+    doc.text(`${currency}${Number(booking.price || 0).toLocaleString()}`, pageWidth - margin - 4, currentY, { align: "right" });
 
     doc.text("Taxes & Processing Fee (0%):", summaryBoxX, currentY + 6);
     doc.text(`${currency}0`, pageWidth - margin - 4, currentY + 6, { align: "right" });
@@ -195,7 +195,7 @@ export const generateBookingInvoice = (booking, user, currency = "$") => {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
     doc.text("Total Amount:", summaryBoxX + 4, currentY + 17.5);
-    doc.text(`${currency}${booking.price}`, pageWidth - margin - 4, currentY + 17.5, { align: "right" });
+    doc.text(`${currency}${Number(booking.price || 0).toLocaleString()}`, pageWidth - margin - 4, currentY + 17.5, { align: "right" });
 
     // 5. Terms & Signature Footer
     const footerY = 230;

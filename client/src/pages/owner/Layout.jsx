@@ -17,11 +17,13 @@ const Layout = () => {
         }
     }, [isOwner, token])
     return (
-        <div className='flex flex-col'>
+        <div className='flex flex-col h-screen overflow-hidden'>
             <NavbarOwner />
-            <div className='flex'>
+            <div className='flex flex-1 min-h-0 overflow-hidden'>
                 <Sidebar />
-                <Outlet />
+                <div className='flex-1 min-w-0 overflow-y-auto'>
+                    <Outlet />
+                </div>
             </div>
         </div>
     )

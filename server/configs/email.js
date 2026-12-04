@@ -35,7 +35,7 @@ export const getTransporter = async () => {
 export const sendEmail = async ({ to, subject, html }) => {
     try {
         const transporter = await getTransporter();
-        const from = process.env.EMAIL_FROM || '"Car Rental" <no-reply@carrental.com>';
+        const from = process.env.EMAIL_FROM || '"Car Rental Sri Lanka" <no-reply@carrental.lk>';
 
         const info = await transporter.sendMail({
             from,
@@ -70,8 +70,8 @@ const emailLayout = (title, content) => `
     </div>
     <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 25px 0;" />
     <p style="color: #64748b; font-size: 11px; text-align: center; margin: 0;">
-        Need help? Contact support@carrental.com | +94 11 234 5678<br />
-        &copy; ${new Date().getFullYear()} Car Rental. All rights reserved.
+        Need help? Contact support@carrental.lk | +94 11 234 5678<br />
+        &copy; ${new Date().getFullYear()} Car Rental Sri Lanka. All rights reserved.
     </p>
 </div>
 `;
@@ -214,7 +214,7 @@ export const sendKYCStatusEmail = async (user, status, reason = "") => {
                    <p><strong>Reason provided:</strong> ${reason || 'Document images were blurry or unreadable.'}</p>
                    <p>Please visit your profile to submit clearer photos.</p>
                    <p style="margin-top: 20px;">
-                       <a href="${process.env.CLIENT_URL || 'http://localhost:5173'}/driver-license" style="background-color: #1E3A8A; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Resubmit License</a>
+                       <a href="${process.env.CLIENT_URL || 'http://localhost:5173'}/my-bookings" style="background-color: #1E3A8A; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">View My Bookings</a>
                    </p>`
         }
         `

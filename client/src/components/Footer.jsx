@@ -23,7 +23,7 @@ const Footer = () => {
                         whileInView={{ opacity: 1 }}
                         transition={{ duration: 0.5, delay: 0.2 }}
 
-                        src={assets.logo} alt="logo" className='h-8 md:h-9' />
+                        src={assets.logo} alt="logo" className='h-10 md:h-11' />
                     <motion.p
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
@@ -72,10 +72,10 @@ const Footer = () => {
                     <div>
                         <h2 className='text-base font-medium text-gray-800 uppercase'>Contact</h2>
                         <ul className='mt-3 flex flex-col gap-1.5'>
-                            <li>1234 Luxury Drive</li>
-                            <li>San Francisco, CA 94107</li>
-                            <li>+1 234 567890</li>
-                            <li>info@example.com</li>
+                            <li>No. 125, Galle Road</li>
+                            <li>Colombo 03, Sri Lanka</li>
+                            <li>+94 11 234 5678</li>
+                            <li>info@carrental.lk</li>
                         </ul>
                     </div>
                 </motion.div>
@@ -88,7 +88,7 @@ const Footer = () => {
                 transition={{ duration: 0.6, delay: 0.6 }}
 
                 className='flex flex-col md:flex-row gap-2 items-center justify-between py-5'>
-                <p>© {new Date().getFullYear()} Brand. All rights reserved.</p>
+                <p>© {new Date().getFullYear()} Car Rental Sri Lanka. All rights reserved.</p>
                 <ul className='flex items-center gap-4'>
                     <li><a href="#">Privacy</a></li>
                     <li>l</li>

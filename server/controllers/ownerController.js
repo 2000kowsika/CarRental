@@ -193,3 +193,42 @@ export const updateUserImage = async (req, res) => {
     }
 
 }
+
+// API to update owner/admin profile name
+export const updateOwnerName = async (req, res) => {
+    try {
+        const { _id, role } = req.user;
+        if (!req.user || (role !== "owner" && role !== "admin")) {
+            return res.json({ success: false, message: "Unauthorized" });
+        }
+
+        const { name } = req.body;
+        if (!name || !name.trim()) {
+            return res.json({ success: false, message: "Admin name cannot be empty" });
+        }
+
+        const cleanName = name.trim();
+        if (cleanName.length < 2 || cleanName.length > 60) {
+            return res.json({ success: false, message: "Name must be between 2 and 60 characters" });
+        }
+
+        const updatedUser = await User.findByIdAndUpdate(
+            _id,
+            { name: cleanName },
+            { returnDocument: "after" }
+        ).select("-password");
+
+        if (!updatedUser) {
+            return res.json({ success: false, message: "Admin account not found" });
+        }
+
+        res.json({
+            success: true,
+            message: "Admin name updated successfully",
+            user: updatedUser,
+        });
+    } catch (error) {
+        console.log(error.message);
+        res.json({ success: false, message: error.message });
+    }
+}

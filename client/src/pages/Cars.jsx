@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import Title from '../components/Title'
-import { assets, dummyCarData } from '../assets/assets'
+import { assets, cityList, dummyCarData } from '../assets/assets'
 import CarCard from '../components/CarCard'
 import { useSearchParams } from 'react-router-dom'
 import { useAppContext } from '../context/AppContext'
@@ -18,6 +18,7 @@ const Cars = () => {
     const { cars, axios, searchTerm, setSearchTerm } = useAppContext()
 
     const [input, setInput] = useState(searchTerm || '')
+    const [selectedDistrict, setSelectedDistrict] = useState(pickupLocation || '')
 
     useEffect(() => {
         if (searchTerm !== input) {
@@ -31,18 +32,23 @@ const Cars = () => {
     const applyFilter = () => {
         const sourceCars = cars && cars.length > 0 ? cars : dummyCarData
         const query = (input || '').trim().toLowerCase()
-        if (query === '') {
+        const district = (selectedDistrict || '').trim().toLowerCase()
+        if (query === '' && district === '') {
             setFilteredCars(sourceCars)
             return null
         }
         const filtered = sourceCars.slice().filter((car) => {
-            return car.brand?.toLowerCase().includes(query)
+            const matchesQuery = query === '' || (
+                car.brand?.toLowerCase().includes(query)
                 || car.model?.toLowerCase().includes(query)
                 || car.category?.toLowerCase().includes(query)
                 || car.transmission?.toLowerCase().includes(query)
                 || car.fuel_type?.toLowerCase().includes(query)
                 || car.location?.toLowerCase().includes(query)
                 || `${car.brand} ${car.model}`.toLowerCase().includes(query)
+            )
+            const matchesDistrict = district === '' || car.location?.toLowerCase() === district
+            return matchesQuery && matchesDistrict
         })
         setFilteredCars(filtered)
     }
@@ -75,7 +81,7 @@ const Cars = () => {
         if (!isSearchData) {
             applyFilter()
         }
-    }, [input])
+    }, [input, selectedDistrict])
 
     return (
         <div>
@@ -86,23 +92,35 @@ const Cars = () => {
                 transition={{ duration: 0.6, ease: 'easeOut' }}
 
                 className='flex flex-col items-center py-20 bg-light max-md:px-4'>
-                <Title title='Available Cars' subTitle='Browse our selection of premium vehicles available for your next adventure' />
+                <Title title='Available Cars' subTitle='Browse our selection of premium vehicles available across Sri Lanka for your next journey' />
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3, duration: 0.5 }}
 
-                    className='flex items-center bg-white px-4 mt-6 max-w-140 w-full h-12 rounded-full shadow'>
-                    <img src={assets.search_icon} alt="" className='w-4.5 h-4.5 mr-2' />
+                    className='flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-6 max-w-2xl w-full'>
+                    <div className='flex items-center bg-white px-4 flex-1 h-12 rounded-full shadow'>
+                        <img src={assets.search_icon} alt="" className='w-4.5 h-4.5 mr-2' />
 
-                    <input onChange={(e) => {
-                        setInput(e.target.value)
-                        setSearchTerm(e.target.value)
-                    }} value={input} type="text" placeholder='Search by make, model, or features' className='w-full h-full outline-none text-gray-500' />
+                        <input onChange={(e) => {
+                            setInput(e.target.value)
+                            setSearchTerm(e.target.value)
+                        }} value={input} type="text" placeholder='Search by make, model, district, or features' className='w-full h-full outline-none text-gray-500' />
 
-                    <img src={assets.filter_icon} alt="" className='w-4.5 h-4.5 ml-2' />
+                        <img src={assets.filter_icon} alt="" className='w-4.5 h-4.5 ml-2' />
+                    </div>
 
+                    <select
+                        value={selectedDistrict}
+                        onChange={(e) => setSelectedDistrict(e.target.value)}
+                        className='bg-white px-4 h-12 rounded-full shadow outline-none text-sm text-gray-600 cursor-pointer'
+                    >
+                        <option value="">All 25 Districts</option>
+                        {cityList.map((district) => (
+                            <option key={district} value={district}>{district}</option>
+                        ))}
+                    </select>
                 </motion.div>
             </motion.div>
 

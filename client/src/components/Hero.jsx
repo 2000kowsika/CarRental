@@ -19,12 +19,12 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className='h-screen flex flex-col items-center justify-center gap-14 bg-light text-center'>
+            className='min-h-screen flex flex-col items-center justify-center gap-8 md:gap-14 py-10 px-4 bg-light text-center'>
 
             <motion.h1 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className='text-4xl md:text-5xl font-semibold'>Luxury cars on Rent</motion.h1>
+                className='text-4xl md:text-5xl font-semibold leading-tight'>Luxury cars on Rent</motion.h1>
 
             <motion.form
                 initial={{ y: 0.95, opacity: 0, y: 50 }}

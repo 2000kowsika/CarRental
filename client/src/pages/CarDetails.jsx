@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { dummyCarData } from '../assets/assets'
-import { assets } from '../assets/assets'
+import { assets, cityList, dummyCarData } from '../assets/assets'
 import Loader from '../components/Loader'
 import { useAppContext } from '../context/AppContext'
 import { toast } from 'react-hot-toast'
@@ -14,7 +13,7 @@ const CarDetails = () => {
 
     const navigate = useNavigate()
     const [car, setCar] = useState(null)
-    const currency = import.meta.env.VITE_CURRENCY
+    const currency = import.meta.env.VITE_CURRENCY || 'LKR '
     const [isLoading, setIsLoading] = useState(false)
 
     // Reviews State
@@ -28,6 +27,7 @@ const CarDetails = () => {
     const [customerName, setCustomerName] = useState(user?.name || '')
     const [customerEmail, setCustomerEmail] = useState(user?.email || '')
     const [customerPhone, setCustomerPhone] = useState(user?.phone || '')
+    const [pickupLocation, setPickupLocation] = useState('')
     const [specialRequests, setSpecialRequests] = useState('')
 
     // Driving Licence Verification Form State
@@ -170,6 +170,11 @@ const CarDetails = () => {
         if (!customerPhone.trim()) {
             return toast.error("Please enter your contact phone number");
         }
+        const cleanedPhone = customerPhone.replace(/[\s-]/g, '');
+        const slPhoneRegex = /^(\+94|94|0)[1-9][0-9]{8}$/;
+        if (!slPhoneRegex.test(cleanedPhone)) {
+            return toast.error("Please enter a valid Sri Lankan phone number (e.g. +94 77 000 0000 or 077 000 0000)");
+        }
         if (!licenseFrontFile) {
             return toast.error("Please upload the Front side of your Driving Licence");
         }
@@ -189,6 +194,7 @@ const CarDetails = () => {
             formData.append("customerName", customerName.trim());
             formData.append("customerEmail", customerEmail.trim());
             formData.append("customerPhone", customerPhone.trim());
+            formData.append("pickupLocation", pickupLocation || car?.location || "Colombo");
             formData.append("specialRequests", specialRequests.trim());
             formData.append("licenseFront", licenseFrontFile);
             formData.append("licenseBack", licenseBackFile);
@@ -212,7 +218,11 @@ const CarDetails = () => {
 
     useEffect(() => {
         const allCars = cars && cars.length > 0 ? cars : dummyCarData
-        setCar(allCars.find(c => c._id === id))
+        const foundCar = allCars.find(c => c._id === id)
+        setCar(foundCar)
+        if (foundCar && !pickupLocation) {
+            setPickupLocation(foundCar.location || 'Colombo')
+        }
         fetchReviews()
         checkReviewEligibility()
     }, [cars, id, user])
@@ -410,7 +420,7 @@ const CarDetails = () => {
 
                     <div>
                         <p className='flex items-baseline justify-between text-2xl text-gray-900 font-bold'>
-                            <span>{currency}{car.pricePerDay}</span>
+                            <span>{currency}{Number(car.pricePerDay || 0).toLocaleString()}</span>
                             <span className='text-sm text-gray-400 font-normal'>per day</span>
                         </p>
                         <p className='text-xs text-gray-400 mt-0.5'>Location: {car.location || "Colombo"}</p>
@@ -434,13 +444,13 @@ const CarDetails = () => {
 
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-2'>
                             <div>
-                                <label className='block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1'>Phone *</label>
+                                <label className='block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1'>Phone (+94) *</label>
                                 <input
                                     type="tel"
                                     required
                                     value={customerPhone}
                                     onChange={(e) => setCustomerPhone(e.target.value)}
-                                    placeholder="e.g. 0771234567"
+                                    placeholder="e.g. +94 77 000 0000"
                                     className='w-full border border-borderColor px-3 py-2 rounded-lg text-sm outline-primary focus:border-primary bg-slate-50/50'
                                 />
                             </div>
@@ -455,6 +465,21 @@ const CarDetails = () => {
                                     className='w-full border border-borderColor px-3 py-2 rounded-lg text-sm outline-primary focus:border-primary bg-slate-50/50'
                                 />
                             </div>
+                        </div>
+
+                        <div>
+                            <label htmlFor="pickup-location" className='block text-xs font-semibold uppercase tracking-wider text-gray-500 mb-1'>Pickup District *</label>
+                            <select
+                                id='pickup-location'
+                                required
+                                value={pickupLocation}
+                                onChange={(e) => setPickupLocation(e.target.value)}
+                                className='w-full border border-borderColor px-3 py-2 rounded-lg text-sm outline-primary focus:border-primary bg-slate-50/50 cursor-pointer'
+                            >
+                                {cityList.map((district) => (
+                                    <option key={district} value={district}>{district}</option>
+                                ))}
+                            </select>
                         </div>
 
                         <div className='grid grid-cols-1 sm:grid-cols-2 gap-2'>
@@ -582,7 +607,7 @@ const CarDetails = () => {
                                 <span>Total Price:</span>
                                 <span className='text-primary'>
                                     {currency}
-                                    {car.pricePerDay * Math.max(1, Math.ceil((new Date(returnDate) - new Date(pickupDate)) / (1000 * 60 * 60 * 24)))}
+                                    {(car.pricePerDay * Math.max(1, Math.ceil((new Date(returnDate) - new Date(pickupDate)) / (1000 * 60 * 60 * 24)))).toLocaleString()}
                                 </span>
                             </div>
                         </div>
@@ -652,7 +677,7 @@ const CarDetails = () => {
                             </div>
                             <div className='flex justify-between pt-1 border-t border-slate-200 text-sm'>
                                 <span className='font-bold text-gray-700'>Total Amount:</span>
-                                <span className='font-bold text-primary'>{currency}{bookingSuccessModal.price}</span>
+                                <span className='font-bold text-primary'>{currency}{Number(bookingSuccessModal.price || 0).toLocaleString()}</span>
                             </div>
                         </div>
 

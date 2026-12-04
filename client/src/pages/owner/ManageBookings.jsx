@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import Title from '../../components/owner/Title'
+import { cityList } from '../../assets/assets'
 import { useAppContext } from '../../context/AppContext'
 import { toast } from 'react-hot-toast'
 
@@ -10,6 +11,7 @@ const ManageBookings = () => {
     const [searchTerm, setSearchTerm] = useState('')
     const [statusFilter, setStatusFilter] = useState('all')
     const [paymentFilter, setPaymentFilter] = useState('all')
+    const [districtFilter, setDistrictFilter] = useState('all')
     const [selectedBookingDetails, setSelectedBookingDetails] = useState(null)
     const [processingId, setProcessingId] = useState(null)
 
@@ -93,8 +95,10 @@ const ManageBookings = () => {
 
         const matchStatus = statusFilter === 'all' || b.status === statusFilter
         const matchPayment = paymentFilter === 'all' || b.paymentStatus === paymentFilter
+        const bookingDistrict = (b.pickupLocation || b.car?.location || '').toLowerCase()
+        const matchDistrict = districtFilter === 'all' || bookingDistrict === districtFilter.toLowerCase()
 
-        return matchSearch && matchStatus && matchPayment
+        return matchSearch && matchStatus && matchPayment && matchDistrict
     })
 
     return (
@@ -146,12 +150,27 @@ const ManageBookings = () => {
                     </select>
                 </div>
 
-                {(searchTerm || statusFilter !== 'all' || paymentFilter !== 'all') && (
+                <div className='flex items-center gap-2'>
+                    <span className='text-gray-500'>District:</span>
+                    <select
+                        value={districtFilter}
+                        onChange={(e) => setDistrictFilter(e.target.value)}
+                        className='px-3 py-2 border border-gray-300 rounded-lg bg-slate-50 outline-primary'
+                    >
+                        <option value="all">All Districts</option>
+                        {cityList.map((district) => (
+                            <option key={district} value={district}>{district}</option>
+                        ))}
+                    </select>
+                </div>
+
+                {(searchTerm || statusFilter !== 'all' || paymentFilter !== 'all' || districtFilter !== 'all') && (
                     <button
                         onClick={() => {
                             setSearchTerm('');
                             setStatusFilter('all');
                             setPaymentFilter('all');
+                            setDistrictFilter('all');
                         }}
                         className='text-primary hover:underline cursor-pointer'
                     >
@@ -242,7 +261,7 @@ const ManageBookings = () => {
                                             )}
                                         </td>
                                         <td className='p-3.5 font-bold text-gray-900 text-sm'>
-                                            {currency}{booking.price}
+                                            {currency}{Number(booking.price || 0).toLocaleString()}
                                         </td>
                                         <td className='p-3.5'>
                                             <select
@@ -354,7 +373,7 @@ const ManageBookings = () => {
                                 <p><strong>Pickup Location:</strong> {selectedBookingDetails.pickupLocation || selectedBookingDetails.car?.location}</p>
                                 <p><strong>Pickup Date:</strong> {new Date(selectedBookingDetails.pickupDate).toLocaleDateString()}</p>
                                 <p><strong>Return Date:</strong> {new Date(selectedBookingDetails.returnDate).toLocaleDateString()}</p>
-                                <p><strong>Total Price:</strong> {currency}{selectedBookingDetails.price}</p>
+                                <p><strong>Total Price:</strong> {currency}{Number(selectedBookingDetails.price || 0).toLocaleString()}</p>
                             </div>
 
                             <div className='p-3 bg-slate-50 rounded-lg space-y-1.5'>

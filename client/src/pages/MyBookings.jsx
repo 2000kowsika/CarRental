@@ -195,11 +195,10 @@ const MyBookings = () => {
                                     <span className='font-mono font-bold text-primary bg-white px-2 py-0.5 rounded border border-blue-200'>
                                         {lookupBooking.bookingId}
                                     </span>
-                                    <span className={`px-2 py-0.5 rounded-full font-semibold ${
-                                        lookupBooking.status === 'confirmed' ? 'bg-green-100 text-green-700' :
+                                    <span className={`px-2 py-0.5 rounded-full font-semibold ${lookupBooking.status === 'confirmed' ? 'bg-green-100 text-green-700' :
                                         lookupBooking.status === 'cancellation_requested' ? 'bg-amber-100 text-amber-700' :
-                                        lookupBooking.status === 'cancelled' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'
-                                    }`}>
+                                            lookupBooking.status === 'cancelled' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'
+                                        }`}>
                                         {lookupBooking.status === 'cancellation_requested' ? 'Cancellation Requested' : lookupBooking.status.toUpperCase()}
                                     </span>
                                 </div>
@@ -209,11 +208,10 @@ const MyBookings = () => {
                                 <p><strong>Payment Status:</strong> <span className='font-semibold uppercase'>{lookupBooking.paymentStatus}</span></p>
                                 <div className='flex items-center gap-1.5 pt-1'>
                                     <span className='text-gray-500 font-medium'>Driving Licence:</span>
-                                    <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
-                                        lookupBooking.licenseStatus === 'Verified' ? 'bg-green-100 text-green-700' :
+                                    <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${lookupBooking.licenseStatus === 'Verified' ? 'bg-green-100 text-green-700' :
                                         lookupBooking.licenseStatus === 'Rejected' ? 'bg-red-100 text-red-700' :
-                                        'bg-yellow-100 text-yellow-800'
-                                    }`}>
+                                            'bg-yellow-100 text-yellow-800'
+                                        }`}>
                                         {lookupBooking.licenseStatus || 'Pending'}
                                     </span>
                                     {lookupBooking.licenseStatus === 'Rejected' && lookupBooking.licenseRejectionReason && (
@@ -224,7 +222,7 @@ const MyBookings = () => {
                             <div className='md:col-span-1 flex flex-col justify-between items-end gap-3'>
                                 <div className='text-right'>
                                     <p className='text-xs text-gray-500'>Total Price</p>
-                                    <h2 className='text-2xl font-bold text-primary'>{currency}{lookupBooking.price}</h2>
+                                    <h2 className='text-2xl font-bold text-primary'>{currency}{Number(lookupBooking.price || 0).toLocaleString()}</h2>
                                 </div>
                                 <div className='flex flex-wrap gap-2 justify-end'>
                                     <button
@@ -262,118 +260,136 @@ const MyBookings = () => {
                                 transition={{ duration: 0.4, delay: index * 0.08, ease: 'easeOut' }}
                                 key={booking._id} className='grid grid-cols-1 md:grid-cols-4 gap-6 p-6 border border-borderColor rounded-lg mt-5 first:mt-6 bg-white'>
 
-                                    {/* Car Image + Info */}
-                                    <div className='md:col-span-1'>
-                                        <div className='rounded-md overflow-hidden mb-3'>
-                                            <img src={booking.car?.image} alt="" className='w-full h-auto aspect-video object-cover' />
-                                        </div>
-                                        <p className='text-lg font-medium mt-2'>{booking.car?.brand} {booking.car?.model}</p>
-                                        <p className='text-gray-500 text-xs'>{booking.car?.year} . {booking.car?.category} . {booking.car?.location}</p>
+                                {/* Car Image + Info */}
+                                <div className='md:col-span-1'>
+                                    <div className='rounded-md overflow-hidden mb-3'>
+                                        <img src={booking.car?.image} alt="" className='w-full h-auto aspect-video object-cover' />
                                     </div>
+                                    <p className='text-lg font-medium mt-2'>{booking.car?.brand} {booking.car?.model}</p>
+                                    <p className='text-gray-500 text-xs'>{booking.car?.year} . {booking.car?.category} . {booking.car?.location}</p>
+                                </div>
 
-                                    {/* Booking Info */}
-                                    <div className='md:col-span-2'>
-                                        <div className='flex flex-wrap items-center gap-2'>
-                                            <p className='px-2.5 py-1 bg-blue-50 text-primary font-mono font-bold text-xs rounded border border-blue-200'>
-                                                {booking.bookingId || `Booking #${index + 1}`}
-                                            </p>
-                                            <p className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${
-                                                booking.status === 'confirmed' ? 'bg-green-100 text-green-700' :
-                                                booking.status === 'cancellation_requested' ? 'bg-amber-100 text-amber-700 border border-amber-300' :
+                                {/* Booking Info */}
+                                <div className='md:col-span-2'>
+                                    <div className='flex flex-wrap items-center gap-2'>
+                                        <p className='px-2.5 py-1 bg-blue-50 text-primary font-mono font-bold text-xs rounded border border-blue-200'>
+                                            {booking.bookingId || `Booking #${index + 1}`}
+                                        </p>
+                                        <p className={`px-2.5 py-0.5 text-xs font-semibold rounded-full ${booking.status === 'confirmed' ? 'bg-green-100 text-green-700' :
+                                            booking.status === 'cancellation_requested' ? 'bg-amber-100 text-amber-700 border border-amber-300' :
                                                 booking.status === 'cancelled' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'
                                             }`}>
-                                                {booking.status === 'cancellation_requested' ? 'Cancellation Requested' : booking.status.toUpperCase()}
+                                            {booking.status === 'cancellation_requested' ? 'Cancellation Requested' : booking.status.toUpperCase()}
+                                        </p>
+                                    </div>
+
+                                    <div className='flex items-start gap-2 mt-3'>
+                                        <svg
+                                            xmlns='http://www.w3.org/2000/svg'
+                                            viewBox='0 0 24 24'
+                                            fill='none'
+                                            stroke='currentColor'
+                                            strokeWidth='2'
+                                            strokeLinecap='round'
+                                            strokeLinejoin='round'
+                                            className='w-4 h-4 mt-1 text-primary shrink-0'
+                                            aria-hidden='true'
+                                        >
+                                            <path d='M8 2v4' />
+                                            <path d='M16 2v4' />
+                                            <rect width='18' height='18' x='3' y='4' rx='2' />
+                                            <path d='M3 10h18' />
+                                            <path d='M8 14h.01' />
+                                            <path d='M12 14h.01' />
+                                            <path d='M16 14h.01' />
+                                            <path d='M8 18h.01' />
+                                            <path d='M12 18h.01' />
+                                            <path d='M16 18h.01' />
+                                        </svg>
+                                        <div>
+                                            <p className='text-gray-500 text-xs'>Rental Period</p>
+                                            <p className='font-medium text-gray-800 text-xs'>
+                                                {booking.pickupDate ? booking.pickupDate.split('T')[0] : ''} to {booking.returnDate ? booking.returnDate.split('T')[0] : ''}
                                             </p>
                                         </div>
+                                    </div>
 
-                                        <div className='flex items-start gap-2 mt-3'>
-                                            <img src={assets.calender_icon_colored} alt="" className='w-4 h-4 mt-1' />
-                                            <div>
-                                                <p className='text-gray-500 text-xs'>Rental Period</p>
-                                                <p className='font-medium text-gray-800 text-xs'>
-                                                    {booking.pickupDate ? booking.pickupDate.split('T')[0] : ''} to {booking.returnDate ? booking.returnDate.split('T')[0] : ''}
-                                                </p>
-                                            </div>
+                                    <div className='flex items-start gap-2 mt-2'>
+                                        <img src={assets.location_icon_colored} alt="" className='w-4 h-4 mt-1' />
+                                        <div>
+                                            <p className='text-gray-500 text-xs'>Pick-up Location</p>
+                                            <p className='font-medium text-gray-800 text-xs'>{booking.pickupLocation || booking.car?.location}</p>
                                         </div>
+                                    </div>
 
-                                        <div className='flex items-start gap-2 mt-2'>
-                                            <img src={assets.location_icon_colored} alt="" className='w-4 h-4 mt-1' />
-                                            <div>
-                                                <p className='text-gray-500 text-xs'>Pick-up Location</p>
-                                                <p className='font-medium text-gray-800 text-xs'>{booking.pickupLocation || booking.car?.location}</p>
-                                            </div>
-                                        </div>
+                                    {booking.customerName && (
+                                        <p className='text-xs text-gray-400 mt-2'>
+                                            Renter: {booking.customerName} | Phone: {booking.customerPhone}
+                                        </p>
+                                    )}
 
-                                        {booking.customerName && (
-                                            <p className='text-xs text-gray-400 mt-2'>
-                                                Renter: {booking.customerName} | Phone: {booking.customerPhone}
-                                            </p>
-                                        )}
-
-                                        <div className='flex items-center gap-1.5 mt-2'>
-                                            <span className='text-gray-500 text-xs'>Driving Licence:</span>
-                                            <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
-                                                booking.licenseStatus === 'Verified' ? 'bg-green-100 text-green-700' :
-                                                booking.licenseStatus === 'Rejected' ? 'bg-red-100 text-red-700' :
+                                    <div className='flex items-center gap-1.5 mt-2'>
+                                        <span className='text-gray-500 text-xs'>Driving Licence:</span>
+                                        <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${booking.licenseStatus === 'Verified' ? 'bg-green-100 text-green-700' :
+                                            booking.licenseStatus === 'Rejected' ? 'bg-red-100 text-red-700' :
                                                 'bg-yellow-100 text-yellow-800'
                                             }`}>
-                                                {booking.licenseStatus || 'Pending'}
-                                            </span>
-                                            {booking.licenseStatus === 'Rejected' && booking.licenseRejectionReason && (
-                                                <span className='text-red-500 text-[11px] italic'>({booking.licenseRejectionReason})</span>
-                                            )}
-                                        </div>
+                                            {booking.licenseStatus || 'Pending'}
+                                        </span>
+                                        {booking.licenseStatus === 'Rejected' && booking.licenseRejectionReason && (
+                                            <span className='text-red-500 text-[11px] italic'>({booking.licenseRejectionReason})</span>
+                                        )}
                                     </div>
+                                </div>
 
-                                    {/* Price & Actions */}
-                                    <div className='md:col-span-1 flex flex-col justify-between items-end gap-4'>
-                                        <div className='text-sm text-gray-500 text-right'>
-                                            <p>Total Price</p>
-                                            <h1 className='text-2xl font-semibold text-primary'>{currency}{booking.price}</h1>
-                                            <p className='text-xs text-gray-400'>Booked on {booking.createdAt?.split('T')[0]}</p>
-                                            <p className={`text-xs mt-1 font-semibold uppercase ${
-                                                booking.paymentStatus === 'paid' ? 'text-green-600' :
-                                                booking.paymentStatus === 'refunded' ? 'text-purple-600' :
+                                {/* Price & Actions */}
+                                <div className='md:col-span-1 flex flex-col justify-between items-end gap-4'>
+                                    <div className='text-sm text-gray-500 text-right'>
+                                        <p>Total Price</p>
+                                        <h1 className='text-2xl font-semibold text-primary'>{currency}{Number(booking.price || 0).toLocaleString()}</h1>
+                                        <p className='text-xs text-gray-400'>Booked on {booking.createdAt?.split('T')[0]}</p>
+                                        <p className={`text-xs mt-1 font-semibold uppercase ${booking.paymentStatus === 'paid' ? 'text-green-600' :
+                                            booking.paymentStatus === 'refunded' ? 'text-purple-600' :
                                                 booking.paymentStatus === 'failed' ? 'text-red-600' : 'text-amber-600'
                                             }`}>
-                                                Payment: {booking.paymentStatus || 'pending'}
-                                            </p>
-                                        </div>
-
-                                        <div className='flex flex-wrap gap-2 justify-end w-full'>
-                                            {/* Leave Review Button for Completed Booking */}
-                                            {isCompletedRental && (
-                                                <button
-                                                    onClick={() => setReviewModalBooking(booking)}
-                                                    className='px-3 py-1.5 text-xs font-medium bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 rounded-md transition-colors cursor-pointer flex items-center gap-1'
-                                                >
-                                                    ★ Leave Review
-                                                </button>
-                                            )}
-
-                                            {/* Download Invoice Button */}
-                                            <button
-                                                onClick={() => handleDownloadInvoice(booking)}
-                                                className='px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition-colors cursor-pointer flex items-center gap-1.5 border border-slate-300'
-                                                title='Download PDF Invoice'
-                                            >
-                                                <span>📄</span> Invoice
-                                            </button>
-
-                                            {/* Cancel Booking Request */}
-                                            {booking.status !== 'cancelled' && booking.status !== 'cancellation_requested' && (
-                                                <button
-                                                    disabled={cancellingId === booking._id}
-                                                    onClick={() => handleCancelBooking(booking._id, booking.customerEmail)}
-                                                    className='px-3 py-1.5 text-xs font-medium bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-md transition-colors cursor-pointer disabled:opacity-50'
-                                                >
-                                                    {cancellingId === booking._id ? 'Requesting...' : 'Request Cancellation'}
-                                                </button>
-                                            )}
-                                        </div>
+                                            Payment: {booking.paymentStatus || 'pending'}
+                                        </p>
                                     </div>
 
-                                </motion.div>
+                                    <div className='flex flex-wrap gap-2 justify-end w-full'>
+                                        {/* Leave Review Button for Completed Booking */}
+                                        {isCompletedRental && (
+                                            <button
+                                                onClick={() => setReviewModalBooking(booking)}
+                                                className='px-3 py-1.5 text-xs font-medium bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 rounded-md transition-colors cursor-pointer flex items-center gap-1'
+                                            >
+                                                ★ Leave Review
+                                            </button>
+                                        )}
+
+                                        {/* Download Invoice Button */}
+                                        <button
+                                            onClick={() => handleDownloadInvoice(booking)}
+                                            className='px-3 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition-colors cursor-pointer flex items-center gap-1.5 border border-slate-300'
+                                            title='Download PDF Invoice'
+                                        >
+                                            <span>📄</span> Invoice
+                                        </button>
+
+                                        {/* Cancel Booking Request */}
+                                        {booking.status !== 'cancelled' && booking.status !== 'cancellation_requested' && (
+                                            <button
+                                                disabled={cancellingId === booking._id}
+                                                onClick={() => handleCancelBooking(booking._id, booking.customerEmail)}
+                                                className='px-3 py-1.5 text-xs font-medium bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-md transition-colors cursor-pointer disabled:opacity-50'
+                                            >
+                                                {cancellingId === booking._id ? 'Requesting...' : 'Request Cancellation'}
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+
+                            </motion.div>
                         )
                     })
                 ) : (
@@ -416,9 +432,8 @@ const MyBookings = () => {
                                             type='button'
                                             key={star}
                                             onClick={() => setReviewRating(star)}
-                                            className={`text-2xl cursor-pointer transition-colors ${
-                                                star <= reviewRating ? 'text-amber-500' : 'text-slate-300'
-                                            }`}
+                                            className={`text-2xl cursor-pointer transition-colors ${star <= reviewRating ? 'text-amber-500' : 'text-slate-300'
+                                                }`}
                                         >
                                             ★
                                         </button>
