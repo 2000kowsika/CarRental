@@ -16,6 +16,7 @@ export const AppProvider = ({ children }) => {
     const [user, setUser] = useState(null)
     const [isOwner, setIsOwner] = useState(false)
     const [showLogin, setShowLogin] = useState(false)
+    const [showLogoutConfirm, setShowLogoutConfirm] = useState(false)
     const [pickupDate, setPickupDate] = useState('')
     const [returnDate, setReturnDate] = useState('')
 
@@ -55,6 +56,7 @@ export const AppProvider = ({ children }) => {
         setIsOwner(false)
         axios.defaults.headers.common['Authorization'] = ''
         toast.success('You have been logged out')
+        navigate('/')
     }
 
     // useEffect to retrieve the token from localStorage
@@ -77,7 +79,8 @@ export const AppProvider = ({ children }) => {
     const value = {
         navigate, currency, axios, user, setUser,
         token, setToken, isOwner, setIsOwner, fetchUser,
-        showLogin, setShowLogin, logout, fetchCars, cars,
+        showLogin, setShowLogin, showLogoutConfirm, setShowLogoutConfirm,
+        logout, fetchCars, cars,
         setCars,
         pickupDate, setPickupDate, returnDate, setReturnDate,
         searchTerm, setSearchTerm

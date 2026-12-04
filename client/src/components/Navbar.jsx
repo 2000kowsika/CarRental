@@ -7,7 +7,7 @@ import { motion } from 'motion/react'
 
 const Navbar = () => {
 
-    const { setShowLogin, user, logout, isOwner, axios, setIsOwner, searchTerm, setSearchTerm } = useAppContext()
+    const { setShowLogin, user, setShowLogoutConfirm, isOwner, axios, setIsOwner, searchTerm, setSearchTerm } = useAppContext()
 
     const location = useLocation()
     const [open, setOpen] = useState(false)
@@ -81,7 +81,7 @@ const Navbar = () => {
                 <div className='flex max-sm:flex-col items-start sm:items-center gap-6'>
                     <button onClick={() => isOwner ? navigate('/owner') : changeRole()} className="cursor-pointer">{isOwner ? 'Dashboard' : 'List cars'}</button>
 
-                    <button onClick={() => { user ? logout() : setShowLogin(true) }} className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition-all text-white rounded-lg">{user ? 'Logout' : 'Login'}</button>
+                    <button onClick={() => { if (user) { setOpen(false); setShowLogoutConfirm(true); } else { setShowLogin(true); } }} className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition-all text-white rounded-lg">{user ? 'Logout' : 'Login'}</button>
                 </div>
             </div>
 

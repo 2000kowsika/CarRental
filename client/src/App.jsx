@@ -13,19 +13,21 @@ import ManageCars from './pages/owner/ManageCars'
 import ManageBookings from './pages/owner/ManageBookings'
 import Analytics from './pages/owner/Analytics'
 import Login from './components/Login'
+import LogoutModal from './components/LogoutModal'
 import ResetPassword from './pages/ResetPassword'
 import { Toaster } from 'react-hot-toast'
 import { useAppContext } from './context/AppContext'
 
 const App = () => {
 
-  const { showLogin } = useAppContext()
+  const { showLogin, showLogoutConfirm } = useAppContext()
   const isOwnerPath = useLocation().pathname.startsWith('/owner')
 
   return (
     <>
       <Toaster />
       {showLogin && <Login />}
+      {showLogoutConfirm && <LogoutModal />}
 
       {!isOwnerPath && <Navbar />}
 
